@@ -148,6 +148,8 @@ ReMove-Wearable-Feedback/
 │   └── remove_esp32s3/         # ESP32-S3 ana yazılımı (.ino)
 ├── docs/                       # Teknik dokümanlar, pin haritası, BOM ve görseller
 ├── cad/                        # (Planlanan) 3B baskı PETG kutu ve disk dosyaları (.stl / .3mf)
+│   ├── 3mf/                    # Bambu Studio hazır baskı tablaları (PETG profilli)
+│   └── stl/                    # Evrensel 3B modeller (GitHub 3B önizleme uyumlu)                       
 └── README.md                   # Proje dokümantasyonu
 ```
 
@@ -205,7 +207,7 @@ Prototip donanımı üzerinde gerçekleştirilen 87,19 saniyelik tam sistem doğ
 - [x] Sıfır-metal PETG 3B muhafazalar ve yatay kayış ergonomisi
 - [x] Kablosuz `ReMove_Panel` web arayüzü ve `.csv`/`.xls` raporlama
 - [ ] Harici `GPIO 16` Tare butonu ve opsiyonel WS2812B durum LED'i kapak entegrasyonu
-- [ ] `cad/` klasörüne son revizyon `.stl`/`.3mf` dosyalarının eklenmesi
+- [x] `cad/` klasörüne son revizyon `.stl`/`.3mf` dosyalarının eklenmesi
 - [ ] Pilot kullanıcı grubu ile saha / klinik uygulanabilirlik değerlendirmesi
 
 ---
