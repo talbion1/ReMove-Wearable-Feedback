@@ -15,13 +15,6 @@
 
 ---
 
-<!-- PROTOTİP VE ARAYÜZ GÖRSELLERİNİ docs/images/ KLASÖRÜNE YÜKLEDİĞİNDE AŞAĞIDAKİ SATIRLARI AKTİF EDEBİLİRSİN:
-<p align="center">
-  <img src="docs/images/prototip_genel.jpg" alt="ReMove Giyilebilir Prototip" width="48%">
-  <img src="docs/images/remove_panel_arayuz.png" alt="ReMove Web Paneli" width="48%">
-</p>
--->
-
 ## 1. Proje Özeti ve Klinik Amaç
 
 İnme (felç) sonrası nörolojik rehabilitasyon sürecinde bireyler, terapist gözetimi dışında yaptıkları egzersizlerde ve günlük aktivitelerde gövde eğilmesi, rotasyon veya pelvik kaçış gibi **kompansatuar hareket paternleri** geliştirme eğilimindedir. Bu yanlış tekrarlar uzun vadede motor öğrenmeyi olumsuz etkiler.
@@ -30,7 +23,33 @@
 
 ---
 
-## 2. Öne Çıkan Mühendislik Özellikleri
+## 2. Prototip, Arayüz ve Klinik Rapor Görselleri
+
+### Donanım ve Prototip
+
+| Tam Sistem Prototipi (Ünite 4, 3× IMU & Kablolama) | Ünite 4 FR4 Ana Kart İç Devresi |
+| :---: | :---: |
+| <img src="docs/images/Son%20Hali.jpg" alt="ReMove Tam Sistem Prototipi" width="100%"> | <img src="docs/images/Ana%20Ünite.jpg" alt="Ünite 4 FR4 Ana Kart İç Devresi" width="100%"> |
+
+### `ReMove_Panel` Web Arayüzü ve Canlı Hata Algılama
+
+| Ana Arayüz ve 3B Omurga Görünümü | Canlı Açı, Kalibrasyon ve Eşik İzleme |
+| :---: | :---: |
+| <img src="docs/images/Arayüz.jpeg" alt="ReMove Panel Ana Arayüz" width="100%"> | <img src="docs/images/Ölçümler.png" alt="Canlı Ölçümler ve Eşik Ayarları" width="100%"> |
+| **Tekil Hatalı Hareket ve Uyarı Tetikleme** | **Çoklu Bölge Eşzamanlı Hatalı Hareket Algılama** |
+| <img src="docs/images/Hatalı%20hareket.png" alt="Tekil Hatalı Hareket Tespiti" width="100%"> | <img src="docs/images/Birden%20çok%20hatalı%20hareket.png" alt="Birden Çok Hatalı Hareket Tespiti" width="100%"> |
+
+### Otomatik Klinik Rapor Çıktısı
+
+<p align="center">
+  <img src="docs/images/Rapor%20örneği.png" alt="Seans Sonu Türkçe XLS Klinik Rapor Örneği" width="85%">
+  <br>
+  <em>Seans sonunda MicroSD karttan tek tıkla indirilen Türkçe <code>.xls</code> klinik özet raporu ve 20 Hz kinematik tablo örneği.</em>
+</p>
+
+---
+
+## 3. Öne Çıkan Mühendislik Özellikleri
 
 * **Kütüphane Çakışmasız Bağımsız 3× BNO085 SPI SHTP Sürücüsü:** Standart tekil kütüphane kısıtlarını aşmak için her BNO085 sensörü kendi bağımsız `BNO085_MultiSPI` nesnesi üzerinden yönetilir; paket başlık doğrulaması, kuaterniyon norm kontrolü ve otomatik **Watchdog** kurtarma mekanizması içerir.
 * **Elektriksel Olarak İzole Çift SPI Mimarisi:** Sensörler donanımsal **SPI2 (FSPI)** hattında, MicroSD kayıt modülü ise tamamen ayrı **SPI3 (HSPI)** hattında çalışır. Böylece kart yazma gecikmeleri sensör akışını kesintiye uğratmaz.
@@ -42,7 +61,7 @@
 
 ---
 
-## 3. Sistem Mimarisi
+## 4. Sistem Mimarisi
 
 ```text
                       ┌─────────────────────────────────────────┐
@@ -79,83 +98,79 @@
 
 ---
 
-## 4. Donanım ve Pin Haritası
+## 5. Donanım ve Pin Haritası Özeti
 
-### 4.1. Anatomik Yerleşim ve Ünite 4 FR4 Soket Eşleşmesi
+> Tüm FR4 delik koordinatları, 8-pin JST-XH kablo renk standartları ve bileşen adetleri için ayrıntılı dokümanlara göz atabilirsiniz:
+> * **Detaylı Pin ve Soket Haritası:** [`docs/pin_haritasi.md`](docs/pin_haritasi.md)
+> * **Tam Malzeme Listesi (BOM):** [`docs/malzeme_listesi.md`](docs/malzeme_listesi.md)
 
-Ünite 4 ana kartı (5.2 × 17.2 cm FR4) üzerinde **Sıra 1** ESP32-S3'ün USB-C tarafında, **Sıra 63** ise Li-Po batarya girişi tarafındadır.
+### 5.1. Anatomik Yerleşim ve Ünite 4 FR4 Soket Eşleşmesi
 
-#### 8-Pin IMU Soketleri (Sol / J Kenarı — SPI2)
+Ünite 4 ana kartı (`5.2 × 17.2 cm`, 63 sıralı FR4) üzerinde **Sıra 1** ESP32-S3'ün USB-C tarafında, **Sıra 63** ise Li-Po batarya girişi tarafındadır.
+
+#### 8-Pin IMU Soketleri (Sağ / J Kenarı — SPI2)
 
 | Ünite / Kutu | Anatomik Bölge | Kapak İşareti | FR4 Sıra Aralığı | Kablo Renk Kodu | Yaklaşık Kablo Boyu | CS Pini | INT Pini |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Kutu 1** | **T1–T2** (Üst Sırt) | `↑` | `37 – 44` | Siyah | ~60 cm | `GPIO 10` | `GPIO 6` |
-| **Kutu 2** | **T12** (Orta Sırt) | `○` | `46 – 53` | Kırmızı | ~45 cm | `GPIO 9` | `GPIO 5` |
-| **Kutu 3** | **S1** (Pelvis / Alt Bel) | `↓` | `55 – 62` | Mavi | ~35 cm | `GPIO 14` | `GPIO 7` |
+| **Kutu 1** | **T1–T2** (Üst Sırt) | `↑` | `J37 – J44` | Siyah | ~60 cm | `GPIO 10` | `GPIO 6` |
+| **Kutu 2** | **T12** (Orta Sırt) | `○` | `J46 – J53` | Mavi | ~45 cm | `GPIO 9` | `GPIO 5` |
+| **Kutu 3** | **S1** (Pelvis / Alt Bel) | `↓` | `J55 – J62` | Kırmızı | ~35 cm | `GPIO 14` | `GPIO 7` |
 
-> **8-Pin JST-XH Kablo Standardı:** `Pin 1: +3.3V (Kırmızı)` · `Pin 2–3: SCK + GND (Burulu Çift)` · `Pin 4–8: MISO, MOSI, CS, INT, RST`. Her sensör kartında `P0` ve `P1` bacakları `+3.3V` hattına bağlıdır (SPI modu) ve yerel `100 nF + 10 µF` dekuplaj kondansatörleri bulunur.
+> **8-Pin JST-XH Kablo Standardı:** `Pin 1: +3.3V` · `Pin 2–3: GND + SCK (Burulu Çift)` · `Pin 4–8: MISO, MOSI, CS, INT, RST`. Her sensör kartında `P0` ve `P1` bacakları `+3.3V` hattına bağlıdır (SPI modu) ve yerel `100 nF + 10 µF` dekuplaj kondansatörleri bulunur.
 
-#### 2-Pin Titreşim Motoru ve Güç Soketleri (Sağ / A Kenarı)
+#### 2-Pin Titreşim Motoru ve Güç Soketleri (Sol / A Kenarı)
 
 | Kanal | Anatomik Bölge | FR4 Sıra Aralığı | Kablo Renk Kodu | Yaklaşık Kablo Boyu | ESP32-S3 Pini |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Motor M1** | **T1–T2** (Üst Sırt) | `36 – 37` | Siyah | ~65 cm | `GPIO 1` |
-| **Motor M2** | **T12** (Orta Sırt) | `41 – 42` | Kırmızı | ~50 cm | `GPIO 2` |
-| **Motor M3** | **S1** (Alt Bel) | `46 – 47` | Mavi | ~45 cm | `GPIO 42` |
+| **Motor M1** | **T1–T2** (Üst Sırt) | `36 – 37` | Kırmızı | ~65 cm | `GPIO 1` |
+| **Motor M2** | **T12** (Orta Sırt) | `41 – 42` | Mavi | ~50 cm | `GPIO 2` |
+| **Motor M3** | **S1** (Pelvis / Alt Bel) | `46 – 47` | Siyah | ~45 cm | `GPIO 42` |
 | **Batarya** | 3.7V Li-Po Girişi | `62 – 63` | Beyaz 2-Pin JST | — | TP4056 / Yük Paylaşım |
 
-### 4.2. Ortak Hatlar ve Yardımcı Pinler
+### 5.2. Ortak Hatlar ve Yardımcı Pinler
 
 | Alt Sistem | Sinyal | ESP32-S3 GPIO | Donanım Detayı |
 | :--- | :--- | :---: | :--- |
 | **SPI2 (IMU Ortak)** | `SCK` (BNO `SCL`) | `GPIO 12` | Her kola ayrı `33 Ω` seri direnç |
 | **SPI2 (IMU Ortak)** | `MISO` (BNO `SDA`) | `GPIO 13` | `33 Ω` seri direnç |
 | **SPI2 (IMU Ortak)** | `MOSI` (BNO `DI`) | `GPIO 11` | `33 Ω` seri direnç |
-| **SPI2 (IMU Ortak)** | `RST` (Ortak Reset) | `GPIO 15` | `10 kΩ` pull-up (+3.3V) |
+| **SPI2 (IMU Ortak)** | `RST` (Ortak Reset) | `GPIO 15` | `10 kΩ` pull-up (`+3.3V`) |
 | **SPI3 (MicroSD)** | `MOSI` / `SCK` / `MISO` / `CS` | `38` / `39` / `40` / `21` | `CS` üzerinde `10 kΩ` pull-up, `100 nF + 10 µF` filtre |
 | **Kullanıcı Arayüzü** | Harici Tare / Dahili BOOT | `GPIO 16` / `GPIO 0` | `INPUT_PULLUP` (1 sn basılı tutma korumalı) |
 
-### 4.3. Temel Malzeme Listesi (BOM Özeti)
+---
 
-| Bileşen | Adet | Görevi |
-| :--- | :---: | :--- |
-| **ESP32-S3 DevKitC-1 (N16R8)** | 1 | Ana işlemci (16MB Flash, 8MB OPI PSRAM, Wi-Fi AP) |
-| **Adafruit BNO085 (9-DOF IMU)** | 3 | Dahili ARM Cortex-M0 sensör füzyonlu yönelim ölçümü |
-| **WeMos D1 Mini MicroSD Shield + 32 GB FAT32** | 1 | İzole SPI3 hattında 20 Hz seans veri kaydı |
-| **1027 Coin Titreşim Motoru (3V)** | 3 | Bölgesel vibrotaktil geri bildirim |
-| **IRLZ44NPBF N-MOSFET & 1N5819 Schottky** | 3 / 4 | 20 kHz PWM motor anahtarlama ve ters EMF koruması |
-| **Pololu PL-2872 (S9V11F3S5)** | 1 | 3.3V yüksek verimli step-up/step-down voltaj regülatörü |
-| **TP4056 Type-C + NDP6020P P-MOSFET** | 1 / 1 | Batarya şarj koruması ve kesintisiz yük paylaşımı |
-| **3.7V 2500 mAh Li-Po Batarya** | 1–2 | Taşınabilir enerji kaynağı |
-| **Pasifler & Kablolama** | Set | `33 Ω` / `10 kΩ` dirençler, `100 nF` / `10 µF` / `470 µF` kondansatörler, `10 µH` bobin, 26 AWG silikon kablo, JST-XH soketler |
+## 6. Mekanik Tasarım ve 3B Baskı Standartları
+
+> Tüm baskı tablaları, Bambu Studio (Bambu Lab P2S / PETG) ayarları ve montaj talimatları için [`cad/README.md`](cad/README.md) rehberini inceleyebilirsiniz.
+
+* **Sıfır-Metal PETG Muhafazalar:** Manyetometre sapmalarını önlemek için metal vida kullanılmaz; tüm kutular `0.20 mm` katman yüksekliğinde PETG filamentle basılır ve M3 naylon vida/somunlarla birleştirilir.
+* **Yatay Kayış Yerleşimi:** 3 adet IMU kutusu elastik göğüs/bel kayışlarına yatay olarak takılır; 8-pin kablo çıkışları aşağıya (bele/zemine), kapalı düz üst kenar ise yukarıya (başa) bakar.
+* **Dokunsal Konum İşaretleri:** Kapak dış yüzeylerine `0.40 mm` (2 katman) derinliğinde içe oyma (`Cut`) yöntemiyle **T1–T2 için `↑`**, **T12 için `○`**, **S1 için `↓`** sembolleri işlenmiştir.
+* **Haptik Amplifikatör Diskleri:** 1027 coin motorlar `%100` dolu `Ø 20 mm` bombeli PETG disk yuvalarına sabitlenir; arka yüzlerine yapıştırılan `2 mm` EVA sünger titreşimi doğrudan cilde yönlendirir.
 
 ---
 
-## 5. Mekanik Tasarım ve 3B Baskı Standartları
-
-* **Malzeme ve Baskı:** Tüm muhafazalar manyetometreyi bozmaması için **sıfır metal vida** prensibiyle **PETG** filament kullanılarak `0.20 mm` katman yüksekliğinde basılmıştır.
-* **Yatay Kayış Yerleşimi:** 3 adet IMU kutusu elastik göğüs/bel kayışlarına **yatay** olarak (kayış halkaları sol ve sağ kenarda) takılır. Tüm kutularda **8-pin kablo çıkışı aşağıya (zemine/bele)**, kapalı düz üst kenar ise **yukarıya (başa)** bakar.
-* **Dokunsal Konum İşaretleri:** Kapak dış yüzeylerine `0.4 mm` (2 katman) derinliğinde içe oyma (`Cut`) yöntemiyle **T1–T2 için `↑`**, **T12 için `○`**, **S1 için `↓`** sembolleri işlenmiştir. İçe oyma yapısı sayesinde yaslanma sırasında sırta batma yapmaz ve kolayca dezenfekte edilir.
-* **Haptik Amplifikatör Diskleri:** 1027 coin motorlar, cilde bakan yüzü hafif bombeli `Ø 20 mm` sert PETG disk yuvalarına sabitlenir; arka yüzlerine yapıştırılan `2 mm` EVA sünger titreşimin dışa kaçmasını önleyip doğrudan cilde yönlendirir.
-
----
-
-## 6. Depo Klasör Yapısı
+## 7. Depo Klasör Yapısı
 
 ```text
 ReMove-Wearable-Feedback/
 ├── firmware/
 │   └── remove_esp32s3/         # ESP32-S3 ana yazılımı (.ino)
-├── docs/                       # Teknik dokümanlar, pin haritası, BOM ve görseller
-├── cad/                        # (Planlanan) 3B baskı PETG kutu ve disk dosyaları (.stl / .3mf)
+├── cad/
 │   ├── 3mf/                    # Bambu Studio hazır baskı tablaları (PETG profilli)
-│   └── stl/                    # Evrensel 3B modeller (GitHub 3B önizleme uyumlu)                       
-└── README.md                   # Proje dokümantasyonu
+│   ├── stl/                    # Evrensel 3B modeller (GitHub 3B önizleme uyumlu)
+│   └── README.md               # 3B baskı parametreleri ve montaj rehberi
+├── docs/
+│   ├── images/                 # Prototip, devre, web paneli ve klinik rapor görselleri
+│   ├── pin_haritasi.md         # Detaylı GPIO, FR4 delik ve kablo bağlantı haritası
+│   └── malzeme_listesi.md      # Tam malzeme listesi (BOM)
+└── README.md                   # Proje vitrini ve genel dokümantasyon
 ```
 
 ---
 
-## 7. Kurulum ve Derleme (Arduino IDE)
+## 8. Kurulum ve Derleme (Arduino IDE)
 
 Kod, harici bir `Adafruit_BNO08x` kütüphanesi gerektirmez; ESP32 Arduino çekirdeğiyle gelen standart `SPI`, `SD`, `WiFi` ve `WebServer` kütüphanelerini kullanır.
 
@@ -170,7 +185,7 @@ Kod, harici bir `Adafruit_BNO08x` kütüphanesi gerektirmez; ESP32 Arduino çeki
 
 ---
 
-## 8. Kullanım ve Klinik Seans İş Akışı
+## 9. Kullanım ve Klinik Seans İş Akışı
 
 1. **Güç ve Açılış Doğrulaması:** Ünite 4 üzerindeki anahtarı **ON** konumuna getirin. Başlangıçta motorların sırayla kısa titreşim vermesi ve MicroSD onay uyarısı donanımın hazır olduğunu gösterir.
 2. **Manyetometre Kalibrasyonu (`K:3/3`):** Metal yüzeylerden ve dizüstü bilgisayardan en az `50 cm` uzakta durarak IMU kutularını 10–15 saniye boyunca havada "8" çizer gibi tüm eksenlerde hareket ettirin; web panelinde her 3 sensörün de `K:3/3` durumuna ulaştığını doğrulayın.
@@ -183,7 +198,7 @@ Kod, harici bir `Adafruit_BNO08x` kütüphanesi gerektirmez; ESP32 Arduino çeki
 
 ---
 
-## 9. Doğrulanmış Sistem Performansı
+## 10. Doğrulanmış Sistem Performansı
 
 Prototip donanımı üzerinde gerçekleştirilen 87,19 saniyelik tam sistem doğrulama seansından (`hasta1_seans1_TR.csv` & `hasta1_seans1_RAPOR.xls`) elde edilen ölçüm sonuçları:
 
@@ -198,21 +213,21 @@ Prototip donanımı üzerinde gerçekleştirilen 87,19 saniyelik tam sistem doğ
 
 ---
 
-## 10. Yol Haritası
+## 11. Yol Haritası
 
 - [x] 3× BNO085 kütüphane bağımsız SPI2 SHTP sürücüsü ve Watchdog kurtarma
 - [x] İzole SPI3 WeMos MicroSD 20 Hz kayıt altyapısı
 - [x] 3× 1027 motor 20 kHz sessiz PWM sürücü katı ve LC güç filtresi
 - [x] Yük paylaşımlı TP4056 + NDP6020P + Pololu 3.3V güç katı
-- [x] Sıfır-metal PETG 3B muhafazalar ve yatay kayış ergonomisi
-- [x] Kablosuz `ReMove_Panel` web arayüzü ve `.csv`/`.xls` raporlama
+- [x] Sıfır-metal PETG 3B muhafazalar, yatay kayış ergonomisi ve `cad/` (`.stl` / `.3mf`) dokümantasyonu
+- [x] Kablosuz `ReMove_Panel` web arayüzü ve `.csv` / `.xls` klinik raporlama
+- [x] Detaylı pin haritası (`docs/pin_haritasi.md`) ve malzeme listesi (`docs/malzeme_listesi.md`)
 - [ ] Harici `GPIO 16` Tare butonu ve opsiyonel WS2812B durum LED'i kapak entegrasyonu
-- [x] `cad/` klasörüne son revizyon `.stl`/`.3mf` dosyalarının eklenmesi
 - [ ] Pilot kullanıcı grubu ile saha / klinik uygulanabilirlik değerlendirmesi
 
 ---
 
-## 11. Geliştirici
+## 12. Geliştirici
 
 * **Burak Demirkol** — Donanım Mimarisi, Gömülü Yazılım (ESP32-S3) & 3B Muhafaza Tasarımı · [@talbion1](https://github.com/talbion1)
 
