@@ -1,5 +1,7 @@
 <div align="center">
-
+<p>
+  <strong>🇹🇷 Türkçe</strong> &nbsp;|&nbsp; <a href="README_EN.md">🇬🇧 English</a>
+</p>
 # ReMove — Giyilebilir Vibrotaktil Postür Geri Bildirim Sistemi
 
 **ESP32-S3 ve 3× BNO085 (9-DOF) tabanlı, inme sonrası rehabilitasyonda kompansatuar omurga hareketlerini gerçek zamanlı izleyen ve düzelten giyilebilir biyomekanik sistem.**
@@ -211,6 +213,10 @@ Prototip donanımı üzerinde gerçekleştirilen 87,19 saniyelik tam sistem doğ
 | **Çoklu Yön & Motor Doğrulaması** | `17 epizot` | Tekil (`100/010/001`) ve eşzamanlı (`111/101/011`) |
 | **Rapor – Ham Veri Satır Hizası** | `0 satır kayma` | Epizot indeksleri ile 20 Hz tablo birebir eşleşti |
 
+Geliştirici üzerinde gerçekleştirilen 87,19 saniyelik tam sistem doğrulama seansının ham verisi ve otomatik raporu [`docs/sample_data/`](docs/sample_data/) klasöründe incelenebilir *(gerçek hasta verisi içermez)*:
+
+* **20 Hz Ham Kinematik Veri:** [`docs/sample_data/hasta1_seans1_TR.csv`](docs/sample_data/hasta1_seans1_TR.csv)
+* **Otomatik Türkçe Klinik Rapor:** [`docs/sample_data/hasta1_seans1_RAPOR.xls`](docs/sample_data/hasta1_seans1_RAPOR.xls)
 ---
 
 ## 11. Yol Haritası
