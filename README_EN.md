@@ -6,152 +6,158 @@
 
 # ReMove — Wearable Vibrotactile Posture Feedback System
 
-**An ESP32-S3 and 3× BNO085 (9-DOF) wearable biomechanical system for real-time detection and vibrotactile correction of compensatory trunk movements in post-stroke rehabilitation.**
+**An ESP32-S3 and 3× BNO085 (9-DOF / 6-DOF) wearable biomechanical system for real-time spinal monitoring, multi-segment posture isolation, and silent vibrotactile correction of compensatory trunk movements in post-stroke rehabilitation.**
 
+![Version](https://img.shields.io/badge/Firmware-v4.3-0284C7?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/MCU-ESP32--S3%20N16R8-00979D?style=for-the-badge&logo=espressif&logoColor=white)
-![Sensors](https://img.shields.io/badge/IMU-3x%20BNO085%20(9--DOF)-1E88E5?style=for-the-badge)
+![Sensors](https://img.shields.io/badge/IMU-3x%20BNO085%20(6%2F9--DOF)-1E88E5?style=for-the-badge)
 ![Bus](https://img.shields.io/badge/Bus-Isolated%20SPI2%20%2B%20SPI3-43A047?style=for-the-badge)
 ![Haptics](https://img.shields.io/badge/Haptics-20%20kHz%20Silent%20PWM-FB8C00?style=for-the-badge)
-![Logging](https://img.shields.io/badge/MicroSD-20%20Hz%20CSV%20%2F%20XLS-8E24AA?style=for-the-badge)
+![Logging](https://img.shields.io/badge/MicroSD-20%20Hz%20CSV%20%2F%20XLS%20%2F%20PDF-8E24AA?style=for-the-badge)
 ![UI](https://img.shields.io/badge/Web%20Panel-Wi--Fi%20AP%20(192.168.4.1)-3949AB?style=for-the-badge)
+
+<br>
+
+<img src="docs/images/01_sistem_genel.jpg" alt="Complete Assembled ReMove Wearable System Prototype" width="52%">
+<br>
+<em>Fully assembled ReMove prototype: 3× zero-metal PETG IMU enclosures (T1–T2, T12, S1), Main Controller Unit (Unit 4) with lid Tare button & RGB status LED, and 3× Ø 20 mm haptic disks.</em>
 
 </div>
 
 ---
 
+## Quick Documentation Links
+
+| Document | Contents |
+| :--- | :--- |
+| 📘 **[Illustrated User & System Guide (PDF — TR)](docs/ReMove_Kullanim_ve_Tanitim_Kilavuzu.pdf)** | Step-by-step non-technical operating manual, LED color guide, safety rules, and troubleshooting |
+| 🔌 **[Detailed Pinout & FR4 Wiring Map (TR)](docs/pin_haritasi.md)** | ESP32-S3 GPIO table, external port close-ups, 8-pin JST-XH cable standard, and FR4 hole coordinates |
+| 🧾 **[Complete Bill of Materials — BOM (TR)](docs/malzeme_listesi.md)** | Full list of active modules, passive protection components, connectors, and mechanical parts |
+| 🖨️ **[3D Printing & CAD Guide (`cad/` — TR)](cad/README.md)** | Anti-magnetic PETG housings, `.stl` / `.3mf` plates, and Bambu Studio (Bambu Lab P2S) slicer profiles |
+| 📊 **[Sample Validation Data & Reports (`docs/sample_data/`)](docs/sample_data/)** | Developer self-test 5-page Visual Clinical Report Card (`.pdf`), color-coded Excel (`.xls`), and 20 Hz CSV (`.csv`) |
+
+---
+
 ## 1. Project Overview & Clinical Motivation
 
-During post-stroke neurological rehabilitation, patients performing unsupervised exercises or daily functional tasks frequently rely on **compensatory movement strategies**—such as excessive trunk flexion, lateral leaning, axial rotation, or pelvic drop. While these compensations help complete a task in the short term, repeating maladaptive patterns impairs long-term motor relearning and movement quality.
+During post-stroke neurological rehabilitation, patients performing unsupervised exercises or daily reaching tasks frequently develop **compensatory trunk strategies**—such as thoracic kyphosis (slouching), lateral leaning, axial rotation, or pelvic slumping in the chair. Repeating these maladaptive patterns degrades movement quality and hinders long-term motor relearning.
 
-**ReMove** continuously monitors spinal kinematics across three anatomical landmarks—**T1–T2 (Upper Back)**, **T12 (Mid-Back)**, and **S1 (Pelvis)**—using three 9-DOF IMU sensors. Whenever posture deviations exceed clinician-defined angular thresholds and persist beyond a configurable duration filter, the system delivers localized **vibrotactile feedback** via the corresponding haptic actuator without disrupting visual focus, while simultaneously logging 20 Hz kinematic data to an onboard MicroSD card for objective clinical analysis.
+**ReMove** continuously tracks spinal kinematics across three anatomical landmarks—**1 · Upper Back (T1–T2)**, **2 · Mid-Back (T12)**, and **3 · Lower Back / Pelvis (S1)**—using three 9-DOF IMUs. By computing real-time inter-segment angular differences, it distinguishes compensatory patterns impossible to separate with a single sensor (**kyphosis**, **en-bloc hip flexion**, **pelvic slump**, and **pure axial trunk rotation**). When deviations exceed clinician-defined thresholds and pass smart anti-false-alarm filters, the corresponding haptic disk delivers localized **vibrotactile feedback**, while 20 Hz session data is recorded to an onboard 32 GB MicroSD card for automated visual and spreadsheet reporting.
 
 ---
 
-## 2. Prototype, Web Interface & Clinical Report Gallery
+## 2. Hardware & Prototype Gallery
 
-### Hardware & Full Prototype
-
-| Complete Wearable System (Unit 4, 3× IMU & Harness) | Unit 4 FR4 Main Controller Board (Internal View) |
+| Main Controller (Unit 4) — Top Layer PCB & Lid Wiring | Main Controller (Unit 4) — Bottom Layer (MicroSD & Li-Po) |
 | :---: | :---: |
-| <img src="docs/images/Son%20Hali.jpg" alt="ReMove Complete Prototype" width="100%"> | <img src="docs/images/Ana%20Ünite.jpg" alt="Unit 4 FR4 Main Controller Circuit" width="100%"> |
+| <img src="docs/images/04_unite4_ic_devre.jpg" alt="Unit 4 Top Layer ESP32-S3, FR4, MOSFETs, and Lid Wiring" width="100%"> | <img src="docs/images/05_unite4_alt_kat_sd_lipo.jpg" alt="Unit 4 Bottom Layer 32 GB MicroSD, TP4056, and 2500 mAh Li-Po" width="100%"> |
+| **Lid Interface — White LED (0° Tare Confirmed)** | **Lid Interface — Yellow LED (Startup / Sensor Check)** |
+| <img src="docs/images/02_unite4_on_yuz_beyaz_led.jpg" alt="Unit 4 Front Lid Blue Tare Button and White LED" width="100%"> | <img src="docs/images/03_unite4_on_yuz_sari_led.jpg" alt="Unit 4 Front Lid Blue Tare Button and Yellow LED" width="100%"> |
+| **Open IMU Module (Box 1 · BNO085 & 8-Pin Socket)** | **Ø 20 mm Convex PETG Haptic Disk (1027 Motor)** |
+| <img src="docs/images/09_imu_kutu1_ic.jpg" alt="Open IMU Box 1 Showing BNO085 9-DoF Breakout and Lid Marker" width="100%"> | <img src="docs/images/12_haptik_motor_disk.jpg" alt="Ø 20 mm Orange PETG Haptic Disk with 1027 Coin Motor" width="100%"> |
 
-### `ReMove_Panel` Wireless Web Interface & Real-Time Detection
+> For external port photos (3× 8-pin IMU, 3× 2-pin motor, recessed ON/OFF slide switch, USB Type-C) and the FR4 solder side, see [`docs/pin_haritasi.md`](docs/pin_haritasi.md). For horizontal strap slots and print profiles, see [`cad/README.md`](cad/README.md).
 
-| Main Dashboard & 3D Spine Visualization | Live Angles, Calibration & Threshold Controls |
-| :---: | :---: |
-| <img src="docs/images/Arayüz.jpeg" alt="ReMove Panel Main Interface" width="100%"> | <img src="docs/images/Ölçümler.png" alt="Live Measurements and Threshold Settings" width="100%"> |
-| **Single-Region Fault Detection & Haptic Trigger** | **Multi-Region Simultaneous Fault Detection** |
-| <img src="docs/images/Hatalı%20hareket.png" alt="Single Fault Movement Detection" width="100%"> | <img src="docs/images/Birden%20çok%20hatalı%20hareket.png" alt="Multi-Region Fault Movement Detection" width="100%"> |
+---
 
-### Automated Clinical Session Report
+## 3. `ReMove v4.3` Wireless 3D Web Dashboard & Clinical Reports
+
+No mobile app or internet connection is required. The device hosts its own **`ReMove_Panel`** Wi-Fi Access Point (`http://192.168.4.1`) accessible directly from any phone, tablet, or desktop browser.
 
 <p align="center">
-  <img src="docs/images/Rapor%20örneği.png" alt="Automated XLS Clinical Summary Report Sample" width="85%">
+  <img src="docs/images/13_arayuz_v43_genel.png" alt="ReMove v4.3 Live 3D Spine Web Dashboard" width="96%">
   <br>
-  <em>One-click downloadable <code>.xls</code> clinical summary report and synchronized 20 Hz kinematic log generated directly from the MicroSD card.</em>
+  <em><strong>ReMove v4.3 Main Dashboard:</strong> Interactive 3D spine visualization (4 camera presets + zoom), live per-region angles, real-time safety protection counters, and Cascaded/Pelvic isolation settings.</em>
 </p>
 
+| Technical Diagnostics Console, Live Tare & Event Log | Built-in Clinical Glossary & Operating Guide |
+| :---: | :---: |
+| <img src="docs/images/14_arayuz_teknik_tani.png" alt="ReMove v4.3 Technical Diagnostics and Live Tare Process" width="100%"> | <img src="docs/images/15_arayuz_kullanim_rehberi.png" alt="ReMove v4.3 Built-in Terms and Usage Guide Tab" width="100%"> |
+
+<p align="center">
+  <img src="docs/images/16_arayuz_kalibrasyon_uyarisi.png" alt="ReMove v4.3 Low Magnetometer Calibration Red Alert" width="92%">
+  <br>
+  <em><strong>Live Calibration Guard:</strong> Highlights magnetometer accuracy drops (<code>K &lt; 2</code>) in red and lets clinicians switch immediately to magnetically immune <strong>6-Axis</strong> mode when working near metal or large screens.</em>
+</p>
+
+### One-Click Downloadable Clinical Outputs
+
+| Visual Clinical Session Report Card (Interactive HTML / PDF) | Color-Coded Clinical Excel Report (`.xls`) |
+| :---: | :---: |
+| <img src="docs/images/17_gorsel_klinik_karne.png" alt="ReMove Visual Clinical Session Report Card" width="100%"> | <img src="docs/images/18_rapor_excel_detay.png" alt="ReMove Color-Coded Clinical Excel Report Detail" width="100%"> |
+
 ---
 
-## 3. Key Engineering Highlights
+## 4. Key Engineering & `v4.3` Capabilities
 
-* **Library-Independent Multi-BNO085 SPI SHTP Driver:** Overcomes single-instance library limitations by managing all three BNO085 IMUs through independent `BNO085_MultiSPI` instances with SHTP packet header verification, quaternion norm validation, and automatic **Watchdog** recovery.
-* **Electrically Isolated Dual-SPI Architecture:** The three IMUs operate on hardware **SPI2 (FSPI)** while the MicroSD logger runs on a dedicated **SPI3 (HSPI)** bus, preventing SD card write latency from stalling sensor acquisition.
-* **Gimbal-Lock-Free Quaternion Kinematics & Personalized Tare:** Locks each user's neutral baseline posture (accounting for individual kyphosis or asymmetry) to `0.0°` with a single click or hardware button, independently tracking sagittal pitch, coronal roll, and axial yaw.
-* **20 kHz Silent PWM Haptic Driver Stage:** Three 1027 coin vibration motors are driven above human audible range (20 kHz) using `IRLZ44NPBF` logic-level N-MOSFETs, `1N5819` Schottky flyback diodes, and an isolated `10 µH + 470 µF` LC power filter to prevent noise coupling into the IMU rail.
-* **Zero-App Wireless Clinical Panel & Reporting:** An onboard `ReMove_Panel` Wi-Fi Access Point (`http://192.168.4.1`) enables live angle and calibration monitoring, threshold/duration-filter tuning, motor testing, and one-click `.csv` / `.xls` report downloads from any phone, tablet, or PC browser.
-* **Load-Sharing Power Stage:** Combines a `TP4056` USB-C charger, `NDP6020P` P-MOSFET + `1N5819` load-sharing circuit, and a `Pololu PL-2872 (S9V11F3S5)` 3.3V buck-boost regulator for stable untethered operation on a 2500 mAh Li-Po battery.
-* **Zero-Metal 3D-Printed PETG Enclosures:** Anti-magnetic snap/nylon-fastened PETG housings eliminate ferrous interference near the magnetometers and feature horizontal strap geometry with recessed tactile placement markers (`↑`, `○`, `↓`).
+* **Library-Independent 3× BNO085 SPI SHTP Driver & 6/9-Axis Mode:** Manages all three BNO085 sensors through independent `BNO085_MultiSPI` instances on hardware **SPI2 (FSPI)** with instant web-UI switching between **9-Axis (Compass)** and magnetically shielded **6-Axis** fusion.
+* **Three-Mode Automatic Region Isolation & Kyphosis Tracking:**
+  * **Isolation Off:** Tracks each landmark's absolute angle relative to gravity.
+  * **Pelvic Isolation (S1):** Subtracts lower-back (S1) tilt from T12 and T1–T2.
+  * **Cascaded Isolation (`3→2→1`):** Triggers each region's motor only when it bends beyond the segment below it, while continuously monitoring thoracic **Kyphosis difference (`T1–T2` minus `T12`)**.
+* **Smart Anti-False-Alarm & Safety Layer (`v4.3`):**
+  * **Fast-Movement Protection (`>60°/s`):** Temporarily holds the alarm timer during sudden coughs, shifts, or fast reaching transitions.
+  * **400 ms Motor Blanking:** Blocks secondary false triggers caused by mechanical vibration rebound right after a motor turns off.
+  * **2-Stage Watchdog (`1.5 s` Soft → `4.0 s` Hard):** Individually revives a stalled sensor without disturbing the other two; escalates to a full hardware reset only if soft recovery fails.
+  * **Personalized `0°` Tare (`2s / 5s / 10s`):** Captures each user's neutral upright posture via the lid button (`GPIO 16`) or web panel and verifies stability (`≤ 2.5° STABIL`).
+* **Isolated SPI3 MicroSD Logging & Long-Session Protection:** A dedicated **SPI3 (HSPI)** bus logs continuous **20 Hz** data onto a 32 GB FAT32 card without stalling IMU reads. Fixed-buffer single-pass analysis and smart Excel summarization keep downloads responsive even on 30-minute (36,000-row) sessions (`WiFi.setSleep(false)`).
+* **20 kHz Silent PWM & Pulsed Haptics:** Three 1027 coin motors are driven above human hearing via `IRLZ44NPBF` MOSFETs, `1N5819` flyback diodes, and a `10 µH + 470 µF` LC power filter, with **Intermittent Pulse** mode preventing sensory adaptation.
+* **Modular, Zero-Metal & Load-Sharing Hardware:** `TP4056` + `NDP6020P` + `1N5819` load sharing and a `Pololu PL-2872` 3.3V buck-boost regulator provide **~11 hours** of untethered runtime on a 2500 mAh Li-Po. All boards and cables use plug-and-play JST-XH / female headers inside nylon-fastened PETG housings with a recessed side `ON/OFF` slide switch.
 
 ---
 
-## 4. System Architecture
+## 5. System Architecture
 
 ```text
                       ┌─────────────────────────────────────────┐
-                      │         POWER & CHARGING STAGE          │
-                      │  2500 mAh Li-Po ──► TP4056 (USB-C)      │
+                      │      POWER & CHARGING STAGE (UNIT 4)    │
+                      │  2500 mAh Li-Po (~11 h) ──► TP4056      │
                       │  NDP6020P + 1N5819 (Load Sharing)       │
                       │  Pololu PL-2872 (3.3V Buck-Boost)       │
+                      │  Recessed Side ON/OFF Slide Switch      │
                       └───────────────────┬─────────────────────┘
                                           │ +3.3V (Clean Digital & LC-Filtered Haptic Rail)
                                           ▼
 ┌────────────────────────────────────────────────────────────────────────────────┐
 │                      UNIT 4 — MAIN CONTROLLER BOARD (FR4)                      │
 │                             ESP32-S3 (N16R8) MCU                               │
+│         Lid Interface: Blue Tare Button (GPIO 16) + RGB LED (GPIO 18)          │
 ├──────────────────────┬──────────────────────────┬──────────────────────────────┤
 │  SPI2 (FSPI) — IMUs  │  SPI3 (HSPI) — LOGGING   │  LEDC 20 kHz PWM — HAPTICS   │
 │  33 Ω Series + 10 kΩ │  WeMos MicroSD Shield    │  3× IRLZ44NPBF + 1N5819      │
-│  Pull-Up Distribution│  FAT32 · 20 Hz Logging   │  10 µH + 470 µF LC Filter    │
+│  Pull-Up Distribution│  32 GB FAT32 · 20 Hz     │  10 µH + 470 µF LC Filter    │
 └──────────┬───────────┴────────────┬─────────────┴──────────────┬───────────────┘
            │ 3× 8-Pin JST-XH        │ MicroSD                    │ 3× 2-Pin JST-XH
            ▼                        ▼                            ▼
 ┌─────────────────────┐  ┌─────────────────────┐      ┌──────────────────────────┐
-│  3× BNO085 (9-DOF)  │  │  Session Recordings │      │  3× 1027 Coin Motors     │
-│  • Unit 1: T1–T2 ↑  │  │  • 20 Hz Raw CSV    │      │  • M1: T1–T2 (Upper)     │
-│  • Unit 2: T12   ○  │  │  • Summary .xls     │      │  • M2: T12   (Mid-Back)  │
-│  • Unit 3: S1    ↓  │  │  • Fault Episodes   │      │  • M3: S1    (Pelvis)    │
+│  3× BNO085 (6/9-DOF)│  │  Clinical Outputs   │      │  3× 1027 Coin Motors     │
+│  • Box 1: T1–T2  1↑ │  │  • 20 Hz Raw CSV    │      │  • M1: T1–T2 (Upper)     │
+│  • Box 2: T12    2↑ │  │  • Color Excel XLS  │      │  • M2: T12   (Mid-Back)  │
+│  • Box 3: S1     3↑ │  │  • Visual Card PDF  │      │  • M3: S1    (Pelvis)    │
 └─────────────────────┘  └─────────────────────┘      └──────────────────────────┘
                                     ▲
                                     │ Wi-Fi AP (ReMove_Panel · 192.168.4.1)
                          ┌──────────┴──────────┐
-                         │  Clinical Web UI    │
+                         │  ReMove v4.3 Panel  │
                          │ (Phone / Tablet/PC) │
                          └─────────────────────┘
 ```
 
 ---
 
-## 5. Hardware & Pinout Summary
+## 6. Hardware & Pinout Summary
 
-> For full FR4 hole coordinates, 8-pin JST-XH wire color standards, and complete component quantities, see the detailed documentation:
-> * **Detailed Pinout & Wiring Map (TR):** [`docs/pin_haritasi.md`](docs/pin_haritasi.md)
-> * **Complete Bill of Materials — BOM (TR):** [`docs/malzeme_listesi.md`](docs/malzeme_listesi.md)
+> For full FR4 hole coordinates, external port photos, and wiring standards, see [`docs/pin_haritasi.md`](docs/pin_haritasi.md); for the full Bill of Materials, see [`docs/malzeme_listesi.md`](docs/malzeme_listesi.md).
 
-### 5.1. Anatomical Placement & Unit 4 FR4 Connector Mapping
+| Unit / Region | Lid Marker | 8-Pin IMU Connector & Cable (Right / J Edge) | 2-Pin Motor Connector & Cable (Left Edge) |
+| :--- | :---: | :--- | :--- |
+| **Unit 1 — Upper Back (T1–T2)** | `1` & `↑` | **Black** (Longest) · Socket 1 (`J37–J44`) · `CS:10 / INT:6` | **Red** (Long) · `M1` (`Rows 36–37`) · `GPIO 1` |
+| **Unit 2 — Mid-Back (T12)** | `2` & `↑` | **Blue** (Medium) · Socket 2 (`J46–J53`) · `CS:9 / INT:5` | **Blue** (Long) · `M2` (`Rows 41–42`) · `GPIO 2` |
+| **Unit 3 — Pelvis / Lower Back (S1)** | `3` & `↑` | **Red** (Shortest) · Socket 3 (`J55–J62`) · `CS:14 / INT:7` | **Black** (Short) · `M3` (`Rows 46–47`) · `GPIO 42` |
 
-On the `5.2 × 17.2 cm` (63-row) FR4 main board, **Row 1** is located at the ESP32-S3 USB-C edge and **Row 63** is at the Li-Po battery input edge.
-
-#### 8-Pin IMU Connectors (Right / J Edge — SPI2)
-
-| Unit | Anatomical Landmark | Lid Marker | FR4 Rows | Cable Sleeve Color | Approx. Length | CS Pin | INT Pin |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Unit 1** | **T1–T2** (Upper Back) | `↑` | `J37 – J44` | Black | ~60 cm | `GPIO 10` | `GPIO 6` |
-| **Unit 2** | **T12** (Mid-Back) | `○` | `J46 – J53` | Blue | ~45 cm | `GPIO 9` | `GPIO 5` |
-| **Unit 3** | **S1** (Pelvis / Lower Back) | `↓` | `J55 – J62` | Red | ~35 cm | `GPIO 14` | `GPIO 7` |
-
-> **8-Pin JST-XH Cable Standard:** `Pin 1: +3.3V` · `Pin 2–3: GND + SCK (Twisted Pair)` · `Pin 4–8: MISO, MOSI, CS, INT, RST`. On each BNO085 breakout, `P0` and `P1` are tied to `+3.3V` (SPI mode) with local `100 nF + 10 µF` decoupling capacitors.
-
-#### 2-Pin Haptic Motor & Battery Connectors (Left / A Edge)
-
-| Channel | Anatomical Landmark | FR4 Rows | Cable Sleeve Color | Approx. Length | ESP32-S3 Pin |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Motor M1** | **T1–T2** (Upper Back) | `36 – 37` | Red | ~65 cm | `GPIO 1` |
-| **Motor M2** | **T12** (Mid-Back) | `41 – 42` | Blue | ~50 cm | `GPIO 2` |
-| **Motor M3** | **S1** (Pelvis / Lower Back) | `46 – 47` | Black | ~45 cm | `GPIO 42` |
-| **Battery** | 3.7V Li-Po Input | `62 – 63` | White 2-Pin JST | — | TP4056 / Load Sharing |
-
-### 5.2. Shared Bus & Auxiliary Pins
-
-| Subsystem | Signal | ESP32-S3 GPIO | Hardware Protection / Notes |
-| :--- | :--- | :---: | :--- |
-| **SPI2 (Shared IMU)** | `SCK` (BNO `SCL`) | `GPIO 12` | Individual `33 Ω` series resistor per branch |
-| **SPI2 (Shared IMU)** | `MISO` (BNO `SDA`) | `GPIO 13` | `33 Ω` series resistor |
-| **SPI2 (Shared IMU)** | `MOSI` (BNO `DI`) | `GPIO 11` | `33 Ω` series resistor |
-| **SPI2 (Shared IMU)** | `RST` (Shared Reset) | `GPIO 15` | `10 kΩ` pull-up (`+3.3V`) |
-| **SPI3 (MicroSD)** | `MOSI` / `SCK` / `MISO` / `CS` | `38` / `39` / `40` / `21` | `10 kΩ` pull-up on `CS`, `100 nF + 10 µF` filter |
-| **User Input** | External Tare / Onboard BOOT | `GPIO 16` / `GPIO 0` | `INPUT_PULLUP` (1 s hold protection) |
-
----
-
-## 6. Mechanical Design & 3D Printing Standards
-
-> For print plates, Bambu Studio (Bambu Lab P2S / PETG) slicer profiles, and assembly instructions, see [`cad/README.md`](cad/README.md).
-
-* **Zero-Metal PETG Housings:** All enclosures are printed in chemical-resistant PETG (`0.20 mm` layer height) and assembled strictly with M3 nylon screws and DIN 934 plastic nuts to prevent magnetometer distortion.
-* **Horizontal Strap Orientation:** The three IMU housings mount horizontally onto elastic chest/waist straps, with the 8-pin cable exits oriented downward and the flat top edge facing upward.
-* **Tactile Orientation Markers:** Recessed `0.40 mm` (2-layer) cut symbols (**`↑`** for T1–T2, **`○`** for T12, **`↓`** for S1) are engraved into the outer lid faces for rapid placement without pressure points when leaning back.
-* **Haptic Amplifier Disks:** Each 1027 coin motor is housed inside a `100%` infill `Ø 20 mm` convex PETG disk backed with `2 mm` EVA foam to direct mechanical energy toward the skin.
+* **Shared SPI2 (IMUs):** `SCK: GPIO 12` · `MISO: GPIO 13` · `MOSI: GPIO 11` · `RST: GPIO 15`
+* **Isolated SPI3 (MicroSD):** `MOSI: GPIO 38` · `SCK: GPIO 39` · `MISO: GPIO 40` · `CS: GPIO 21`
+* **Lid Interface:** Blue Tare Button `GPIO 16` (`INPUT_PULLUP`) · WS2812B RGB Status LED `GPIO 18` · Backup `BOOT: GPIO 0`
 
 ---
 
@@ -160,80 +166,82 @@ On the `5.2 × 17.2 cm` (63-row) FR4 main board, **Row 1** is located at the ESP
 ```text
 ReMove-Wearable-Feedback/
 ├── firmware/
-│   └── remove_esp32s3/         # Main ESP32-S3 Arduino firmware (.ino)
+│   └── remove_esp32s3/
+│       └── remove_esp32s3.ino                  # Main ESP32-S3 Arduino firmware (ReMove v4.3)
 ├── cad/
-│   ├── 3mf/                    # Ready-to-slice Bambu Studio plates (PETG profiles)
-│   ├── stl/                    # Universal 3D models (GitHub 3D preview compatible)
-│   └── README.md               # 3D printing parameters and assembly guide
+│   ├── 3mf/                                    # Ready-to-slice Bambu Studio plates (PETG profiles)
+│   ├── stl/                                    # Universal 3D models (GitHub 3D preview compatible)
+│   └── README.md                               # 3D printing parameters and assembly guide
 ├── docs/
-│   ├── images/                 # Prototype, PCB, web UI, and report screenshots
-│   ├── sample_data/            # Developer self-test 20 Hz CSV & XLS validation outputs
-│   ├── pin_haritasi.md         # Detailed GPIO, FR4 hole, and wiring map
-│   └── malzeme_listesi.md      # Complete Bill of Materials (BOM)
-├── .gitignore                  # OS and temporary file exclusions
-├── README.md                   # Turkish documentation
-└── README_EN.md                # English documentation (this file)
+│   ├── images/                                 # Prototype, PCB, web UI, and report visuals (19 files)
+│   ├── sample_data/                            # Developer self-test validation outputs (.csv, .xls, .pdf)
+│   ├── ReMove_Kullanim_ve_Tanitim_Kilavuzu.pdf # Illustrated user and system guide (TR)
+│   ├── pin_haritasi.md                         # Detailed GPIO, FR4 hole, and wiring map
+│   └── malzeme_listesi.md                      # Complete Bill of Materials (BOM)
+├── .gitignore                                  # OS and temporary file exclusions
+├── README.md                                   # Turkish documentation
+└── README_EN.md                                # English documentation (this file)
 ```
 
 ---
 
 ## 8. Setup & Compilation (Arduino IDE)
 
-The firmware does not require external `Adafruit_BNO08x` libraries; it relies solely on the built-in ESP32 Arduino core libraries (`SPI`, `SD`, `WiFi`, `WebServer`, `Preferences`).
+The firmware does not require external `Adafruit_BNO08x` libraries; it builds exclusively with standard ESP32 Arduino core libraries (`SPI`, `SD`, `WiFi`, `WebServer`, `Preferences`).
+
+> **Hardware Safety:** Before flashing, set the side slide switch to **OFF** and **remove the ESP32-S3 from its Unit 4 female header** so it is programmed standalone over its UART USB-C port.
 
 1. Install the **ESP32 by Espressif Systems** board package in Arduino IDE.
-2. Open the `.ino` sketch inside `firmware/remove_esp32s3/`.
-3. Select the following configuration under **Tools**:
+2. Open `firmware/remove_esp32s3/remove_esp32s3.ino`.
+3. Select the following settings under **Tools**:
    * **Board:** `ESP32S3 Dev Module`
    * **Flash Size:** `16MB (128Mb)`
    * **PSRAM:** `OPI PSRAM`
    * **USB CDC On Boot:** `Enabled` *(for Serial Monitor diagnostics)*
-4. Connect the board over USB-C, select the corresponding COM port, and click **Upload**.
+4. Select the COM port and click **Upload**; disconnect USB-C before reseating the ESP32-S3 in Unit 4.
 
 ---
 
-## 9. Usage & Clinical Session Workflow
+## 9. Quick Usage & Clinical Session Workflow
 
-1. **Power-On Self-Check:** Toggle the main power switch on Unit 4 to **ON**. Sequential haptic pulses and MicroSD initialization confirm hardware readiness.
-2. **Magnetometer Calibration (`K:3/3`):** Standing at least `50 cm` away from metallic objects and laptops, rotate the IMU modules in a figure-eight pattern for 10–15 seconds until all three sensors report `K:3/3` in the web panel.
-3. **Connect to Web Panel:** Join the **`ReMove_Panel`** Wi-Fi network from any smartphone, tablet, or computer and open **`http://192.168.4.1`**.
-4. **Configure Clinical Parameters:**
-   * Set the **Duration Filter to `300 – 500 ms`** for body-worn sessions to suppress false triggers from brief coughs or sudden shifts, then apply thresholds.
-   * Adjust per-region angular thresholds according to the target exercise protocol.
-5. **Baseline Tare & Recording:** While the user holds a neutral upright posture, trigger **Tare (`0.0°`)** via the web dashboard (or the external `GPIO 16` button) and start session logging.
-6. **Export Clinical Reports:** Stop recording at the end of the session to download both the formatted **`.xls` summary report** and the raw **20 Hz `.csv` dataset**.
+1. **Wear & Power On:** Place the three IMU boxes (`1` upper back, `2` mid-back, `3` lower back — all **`↑`** arrows pointing up) on elastic straps and position the three haptic disks 4–5 cm away from the sensors. Push the recessed side slide switch fully to **ON** and wait for **Solid Green** on the lid LED.
+2. **Connect to Web Panel:** Join **`ReMove_Panel`** over Wi-Fi *(tap "Keep connection" if prompted about no internet)* and open **`http://192.168.4.1`** in any browser.
+3. **Verify Calibration:** Confirm `K:2/3` or `K:3/3` in 9-Axis mode, or switch to **6-Axis (Magnetically Shielded)** mode if operating near metallic furniture or large displays.
+4. **Reset Posture (`0°` Tare — Required on Every Boot):** Sit upright and hold the blue lid button for 1 s (or click **`0°` Reset Posture** with `2s / 5s / 10s` averaging in the web panel). A white LED flash and brief haptic pulse confirm baseline lock.
+5. **Record & Export:** Click **Start Session** to log at 20 Hz to MicroSD; at session end, download the **Visual Clinical Report Card (PDF/Print)**, **Color-Coded Excel (`.xls`)**, and **Raw 20 Hz CSV (`.csv`)** with one click.
 
 ---
 
 ## 10. Verified System Performance & Sample Data
 
-Validation metrics from an 87.19-second full-system self-test performed on the developer (no real patient data) are publicly available in [`docs/sample_data/`](docs/sample_data/):
+Validation outputs from developer self-test sessions on `v4.3` (containing no real patient data) are publicly available in [`docs/sample_data/`](docs/sample_data/):
 
-* **20 Hz Raw Kinematic Log:** [`docs/sample_data/hasta1_seans1_TR.csv`](docs/sample_data/hasta1_seans1_TR.csv)
-* **Automated Clinical Summary Report:** [`docs/sample_data/hasta1_seans1_RAPOR.xls`](docs/sample_data/hasta1_seans1_RAPOR.xls)
+* **20 Hz Raw Kinematic Log (2,870 rows):** [`docs/sample_data/hasta1_seans1_TR.csv`](docs/sample_data/hasta1_seans1_TR.csv)
+* **Automated Color-Coded Excel Report:** [`docs/sample_data/hasta1_seans1_RAPOR.xls`](docs/sample_data/hasta1_seans1_RAPOR.xls)
+* **5-Page Visual Clinical Report Card (PDF):** [`docs/sample_data/ReMove_Ornek_Klinik_Seans_Karnesi.pdf`](docs/sample_data/ReMove_Ornek_Klinik_Seans_Karnesi.pdf)
 
-| Performance Metric | Measured Result | Notes |
+| Performance Metric | Measured Result (`v4.3`) | Notes |
 | :--- | :---: | :--- |
-| **Total Logged Samples (20 Hz)** | `1,732 rows` | 87.19 s continuous recording |
-| **Mean Sampling Interval** | `50.34 ms` | Median: `50.00 ms` · Max: `63.00 ms` |
-| **Timing Standard Deviation** | `1.24 ms` | Intervals > 75 ms: `0` |
-| **SPI Packet Errors / Watchdog Resets** | `0` / `0` | 3× BNO085 + MicroSD concurrent operation |
-| **Multi-Direction & Motor Verification** | `17 episodes` | Single (`100/010/001`) and simultaneous (`111/101/011`) |
-| **Report–to–Raw Data Alignment** | `0 row drift` | Exact index match between episode log and 20 Hz CSV |
+| **Continuous Recording (CSV / XLS Run)** | `2,870 rows` (`145.85 s`) | 20 Hz target rate · 22 columns |
+| **Mean Sampling Interval** | `50.82 ms` | Median: `50.00 ms` · Max: `68.00 ms` · SD: `2.10 ms` |
+| **Visual Report Card Run (PDF)** | `2,924 samples` (`147.7 s`) | 35 posture events · 45 automated safety interventions |
+| **Tare Stability** | `0.1° – 0.6°` (`STABIL`) | Threshold `≤ 2.5°` · 2s / 5s / 10s averaging |
+| **2-Stage Watchdog (Soft / Hard)** | `0 / 0` | 3× BNO085 + 32 GB MicroSD + Wi-Fi concurrent |
+| **Battery Runtime** | `~11 hours` | 3.7V 2500 mAh Li-Po (Pololu 3.3V buck-boost) |
 
 ---
 
 ## 11. Roadmap
 
-- [x] Library-independent 3× BNO085 SPI2 SHTP driver with Watchdog recovery
-- [x] Isolated SPI3 WeMos MicroSD 20 Hz logging pipeline
-- [x] 3× 1027 coin motor 20 kHz silent PWM driver stage with LC power filtering
-- [x] Load-sharing TP4056 + NDP6020P + Pololu 3.3V buck-boost power architecture
-- [x] Zero-metal PETG 3D enclosures, horizontal strap ergonomics, and `cad/` (`.stl` / `.3mf`) documentation
-- [x] Wireless `ReMove_Panel` web dashboard with automated `.csv` / `.xls` reporting
-- [x] Detailed pinout (`docs/pin_haritasi.md`), BOM (`docs/malzeme_listesi.md`), and self-test sample dataset (`docs/sample_data/`)
-- [ ] External `GPIO 16` Tare button and optional WS2812B status LED lid integration
-- [ ] Pilot feasibility evaluation in a clinical rehabilitation setting
+- [x] Library-independent 3× BNO085 SPI2 SHTP driver, 6/9-Axis selection, and 2-Stage Watchdog
+- [x] Isolated SPI3 WeMos 32 GB MicroSD 20 Hz logging with long-session memory protection
+- [x] 3× 1027 coin motor 20 kHz silent PWM, pulsed feedback, and LC power filtering
+- [x] Load-sharing TP4056 + NDP6020P + Pololu 3.3V power stage and recessed side ON/OFF switch
+- [x] Lid-mounted blue Tare button (`GPIO 16`) and WS2812B RGB status LED (`GPIO 18`) integration
+- [x] Zero-metal PETG 3D enclosures, `cad/` (`.stl` / `.3mf`) plates, and printing guide
+- [x] `ReMove v4.3` live 3D web dashboard, region isolation, Visual Report Card, and color-coded Excel export
+- [x] Illustrated user guide PDF, detailed pinout, BOM, and sample validation dataset
+- [ ] Pilot feasibility evaluation and clinical threshold optimization with stroke rehabilitation patients
 
 ---
 
